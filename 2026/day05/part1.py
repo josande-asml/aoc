@@ -9,26 +9,23 @@ def process(filename):
         buttons += parts
 
     # Generate all combinations of up to three buttons
-    num = {}
+    num = {0}
     for i in range(len(buttons)):
         seq = [ buttons[i] ]
-        num[calculate(seq)] = 1
+        num.add(calculate(seq))
 
         for j in range(len(buttons)):
             seq = [ buttons[i], buttons[j]]
-            num[calculate(seq)] = 1
+            num.add(calculate(seq))
 
             for k in range(len(buttons)):
                 seq = [buttons[i], buttons[j], buttons[k]]
-                num[calculate(seq)] = 1
+                num.add(calculate(seq))
 
-    # Calculate sum
-    sum = 0
-    for k in num:
-        sum += k
-
-    print(filename, sum)
-    return sum
+    # Calculate total
+    total = sum(num)
+    print(filename, total)
+    return total
 
 def oper(button, value):
     if button == '[4]': return value*10 + 4
